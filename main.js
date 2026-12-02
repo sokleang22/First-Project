@@ -1,7 +1,7 @@
 /* ===== MAP: paste your school's location here =====
    Option A (easiest): type your school name/address in query.
    Option B (exact pin): Google Maps > Share > Embed a map > copy ONLY the src="..." link into embedUrl. */
-const MAP = { query: 'International English Language School', embedUrl: '' };
+const MAP = { query: 'International English Language School', embedUrl: '', link: 'https://maps.app.goo.gl/XJx7kiSDCZXUH85UA' };
 /* ===== Editable content (all sample text: replace with real IELS information) ===== */
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 const SKILLS = [
@@ -47,7 +47,13 @@ const LIFE = [
 const TEACHERS = [['Teacher Name', 'English Speaking and Listening'], ['Teacher Name', 'English Reading and Writing'], ['Teacher Name', 'English Grammar'], ['Teacher Name', 'Basic Computer Skills']];
 const ACH = [['English Learning', 'fa-language'], ['Student Presentations', 'fa-person-chalkboard'], ['English Competitions', 'fa-trophy'], ['Test Preparation', 'fa-file-pen']];
 const STATS = [[500, '+', 'Students (sample)'], [20, '+', 'Teachers (sample)'], [12, '', 'Classes (sample)'], [8, '', 'Years teaching (sample)']];
-const SOCIAL = [['Facebook', 'facebook-f'], ['TikTok', 'tiktok'], ['Telegram', 'telegram'], ['Instagram', 'instagram'], ['YouTube', 'youtube']];
+const SOCIAL = [
+  ['Facebook', 'facebook-f', 'https://www.facebook.com/profile.php?id=61591866887229'],
+  ['TikTok', 'tiktok', 'https://www.tiktok.com/@ielschool'],
+  ['Telegram', 'telegram', 'https://t.me/ielschool'],
+  ['Instagram', 'instagram', '#'],
+  ['YouTube', 'youtube', '#']
+];
 
 /* ===== Rendering ===== */
 const $ = s => document.querySelector(s);
@@ -63,7 +69,7 @@ $('#lifeGrid').innerHTML = LIFE.map((c, i) => card('students', c, i)).join('');
 $('#teachGrid').innerHTML = TEACHERS.map(([n, s], i) => `<article class="card tc rv">${img('teachers', 'teacher-' + (i + 1), 'fa-user-tie', i)}<div class="bd"><h3>${n}</h3><p><b>${s}</b></p><p>Short introduction: add a few sentences about this teacher.</p></div></article>`).join('');
 $('#achGrid').innerHTML = ACH.map(([t, ic]) => `<article class="card pad tc rv"><i class="fa-solid ${ic}" style="color:var(--gold)"></i><h3>${t}</h3><p>Add a verified achievement here.</p></article>`).join('');
 $('#stats').innerHTML = STATS.map(([n, s, l]) => `<div><b data-n="${n}" data-s="${s}">0${s}</b><span>${l}</span></div>`).join('');
-const soc = SOCIAL.map(([n, i]) => `<a href="#" target="_blank" rel="noopener" aria-label="${n}"><i class="fa-brands fa-${i}"></i></a>`).join('');
+const soc = SOCIAL.map(([n, i, url]) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${n}"><i class="fa-brands fa-${i}"></i></a>`).join('');
 $('#social1').innerHTML = soc; $('#social2').innerHTML = soc;
 $('#yr').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-ph]').forEach((el, i) => { el.innerHTML = ph(el.dataset.src, el.dataset.icon, el.dataset.alt, 205 + i * 12); });
@@ -119,4 +125,4 @@ addEventListener('load', () => setTimeout(hideLoader, 400)); setTimeout(hideLoad
 
 /* Google Map */
 document.getElementById('mapFrame').src = MAP.embedUrl || 'https://www.google.com/maps?q=' + encodeURIComponent(MAP.query) + '&output=embed';
-document.getElementById('mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAP.query);
+document.getElementById('mapLink').href = MAP.link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAP.query);
